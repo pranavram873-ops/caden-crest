@@ -38,9 +38,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-screen">
         <div className="px-5 py-4 border-b border-light-outline-variant flex items-center gap-3">
-          <div className="w-10 h-10 object-contain rounded-sm border border-light-outline-variant bg-light-primary text-white flex items-center justify-center font-headline font-bold text-sm">
-            CC
-          </div>
+          <img
+            src="https://prod-files-secure.s3.us-west-2.amazonaws.com/97495568-d055-4682-8bc3-36c53e085c60/88e390c9-9430-4e0e-9489-32204c35e4e5/image.png"
+            alt="Caden Crest logo"
+            className="w-10 h-10 object-contain rounded-sm border border-light-outline-variant bg-light-surface"
+          />
           <div className="min-w-0">
             <div className="font-headline text-label-lg text-light-on-surface tracking-wide">CADEN CREST</div>
             <div className="font-label text-label-sm text-accent-gold-text">STITCHFLOW</div>
@@ -114,9 +116,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Top Bar */}
       <header className="lg:hidden sticky top-0 z-25 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-sm border border-light-outline-variant bg-light-primary text-white flex items-center justify-center text-xs font-bold">
-            CC
-          </div>
+          <img
+            src="https://prod-files-secure.s3.us-west-2.amazonaws.com/97495568-d055-4682-8bc3-36c53e085c60/88e390c9-9430-4e0e-9489-32204c35e4e5/image.png"
+            alt="Caden Crest logo"
+            className="w-8 h-8 object-contain rounded-sm border border-light-outline-variant bg-light-surface"
+          />
           <div>
             <span className="font-headline text-label-lg text-light-on-surface block leading-tight">CADEN CREST</span>
             <span className="font-label text-label-sm text-accent-gold-text block leading-tight">STITCHFLOW</span>

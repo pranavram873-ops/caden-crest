@@ -47,9 +47,11 @@ export default function LoginPage() {
       <div className="w-full max-w-[400px] flex flex-col gap-6">
         {/* Brand Mark */}
         <div className="flex items-center justify-center gap-3">
-          <div className="w-10 h-10 object-contain rounded-sm border border-light-outline-variant bg-light-primary text-white flex items-center justify-center font-headline font-bold text-sm">
-            CC
-          </div>
+          <img
+            src="https://prod-files-secure.s3.us-west-2.amazonaws.com/97495568-d055-4682-8bc3-36c53e085c60/88e390c9-9430-4e0e-9489-32204c35e4e5/image.png"
+            alt="Caden Crest logo"
+            className="w-10 h-10 object-contain rounded-sm border border-light-outline-variant bg-light-surface"
+          />
           <div>
             <span className="font-headline text-title-md text-light-on-surface tracking-wide block leading-tight">CADEN CREST</span>
             <span className="font-label text-label-sm text-accent-gold-text tracking-widest block leading-tight">STITCHFLOW</span>
