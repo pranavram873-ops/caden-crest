@@ -1,4 +1,3 @@
-'unit client';
 'use client'
 
 import React, { useState } from 'react'
@@ -8,7 +7,7 @@ import { supabase } from '@/lib/supabase'
 
 export default function LoginPage() {
   const router = useRouter()
-  const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -20,8 +19,14 @@ export default function LoginPage() {
     setErrorMsg(null)
 
     try {
+      const trimmedId = identifier.trim()
+      // If identifier doesn't contain '@', treat it as a username and map to @cadencrest.com
+      const emailToUse = trimmedId.includes('@')
+        ? trimmedId
+        : `${trimmedId.toLowerCase()}@cadencrest.com`
+
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: emailToUse,
         password,
       })
 
@@ -63,15 +68,15 @@ export default function LoginPage() {
 
           <form className="flex flex-col gap-4" onSubmit={handleLogin}>
             <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-light-on-surface">Email</span>
+              <span className="font-label text-label-md text-light-on-surface">Username or Email</span>
               <input
-                type="email"
-                name="email"
-                autoComplete="email"
+                type="text"
+                name="identifier"
+                autoComplete="username"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@cadencrest.com"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="e.g. owner or owner@cadencrest.com"
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
             </label>

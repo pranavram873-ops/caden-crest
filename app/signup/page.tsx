@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase'
 
 export default function SignUpPage() {
   const router = useRouter()
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -21,15 +21,30 @@ export default function SignUpPage() {
     setSuccessMsg(null)
 
     try {
+      const cleanUsername = username.trim().toLowerCase()
+      if (!cleanUsername || cleanUsername.includes('@') || cleanUsername.includes(' ')) {
+        setErrorMsg('Please enter a valid username (no spaces or @ symbol).')
+        setLoading(false)
+        return
+      }
+
+      const emailToUse = `${cleanUsername}@cadencrest.com`
+
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: emailToUse,
         password,
       })
 
       if (error) {
         setErrorMsg(error.message)
       } else {
-        setSuccessMsg('Account created successfully! You can now sign in or you may be logged in automatically.')
+        if (data.user) {
+          await supabase.from('profiles').insert({
+            id: data.user.id,
+            username: cleanUsername,
+          })
+        }
+        setSuccessMsg('Account created successfully! Redirecting to dashboard...')
         setTimeout(() => {
           router.push('/dashboard')
         }, 1500)
@@ -73,13 +88,13 @@ export default function SignUpPage() {
 
           <form className="flex flex-col gap-4" onSubmit={handleSignUp}>
             <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-light-on-surface">Email</span>
+              <span className="font-label text-label-md text-light-on-surface">Username</span>
               <input
-                type="email"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="owner@cadencrest.com"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="e.g. owner or manager1"
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
             </label>

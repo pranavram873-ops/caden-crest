@@ -1,6 +1,13 @@
 -- STITCHFLOW Database Schema & RLS Policies
 -- All monetary amounts stored as numeric (fixed precision) or integer paise to avoid float inaccuracies.
 
+create table if not exists public.profiles (
+  id uuid references auth.users(id) on delete cascade primary key,
+  username text unique not null,
+  full_name text,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
 create table if not exists public.customers (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references auth.users(id) on delete cascade not null,
@@ -19,9 +26,9 @@ create table if not exists public.styles (
   customer_id uuid references public.customers(id) on delete set null,
   order_qty integer not null default 0,
   image_url text,
-  colours text, -- comma separated or array
-  sizes text,   -- comma separated or array
-  status text not null default 'Cutting', -- Cutting, Stitching, Finishing, Ironing, Packing, Dispatched
+  colours text,
+  sizes text,
+  status text not null default 'Cutting',
   order_value numeric(12,2) not null default 0.00,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -29,8 +36,8 @@ create table if not exists public.styles (
 create table if not exists public.production_stages (
   id uuid default gen_random_uuid() primary key,
   style_id uuid references public.styles(id) on delete cascade not null,
-  stage_name text not null, -- Cutting, Stitching, Finishing, Ironing, Packing, Dispatch
-  status text not null default 'Pending', -- Completed, Ongoing, Pending
+  stage_name text not null,
+  status text not null default 'Pending',
   rate_per_piece numeric(10,2) not null default 0.00,
   quantity_done integer not null default 0,
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
@@ -39,7 +46,7 @@ create table if not exists public.production_stages (
 create table if not exists public.expenses (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references auth.users(id) on delete cascade not null,
-  category text not null, -- Fabric & Trims, Cutting, Stitching, Finishing, Transportation, Other Expenses
+  category text not null,
   amount numeric(12,2) not null default 0.00,
   description text,
   date date not null default current_date,
@@ -70,6 +77,7 @@ create table if not exists public.dispatches (
 );
 
 -- Enable RLS
+alter table public.profiles enable row level security;
 alter table public.customers enable row level security;
 alter table public.styles enable row level security;
 alter table public.production_stages enable row level security;
@@ -78,6 +86,10 @@ alter table public.payments enable row level security;
 alter table public.dispatches enable row level security;
 
 -- Policies
+create policy "Users can view own profile" on public.profiles for select using (auth.uid() = id);
+create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id);
+create policy "Users can insert own profile" on public.profiles for insert with check (auth.uid() = id);
+
 create policy "Users can manage their own customers" on public.customers
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
