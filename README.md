@@ -46,3 +46,4 @@ Production-ready garment workshop management system for Caden Crest, built with 
 - Configure Environment Variables (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
 - Deploy!
 "# caden-crest" 
+"# caden-crest" 
